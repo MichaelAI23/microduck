@@ -20,8 +20,7 @@ on:
   # The sweeper. Catches branches deleted before this workflow existed, deleted through the
   # API without an event reaching us, or missed for any other reason. Without it the
   # `delete` trigger can only ever keep up with the future.
-  schedule:
-    - cron: "17 4 * * 1"
+  # No schedule: this repo must not spend Actions minutes on timers.
   workflow_dispatch:
     inputs:
       dry_run:
